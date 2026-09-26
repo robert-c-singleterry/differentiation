@@ -10,5 +10,12 @@ name = "test"
 source-dir = "test"
 main = "test.f90"
 
+[fortran]
+implicit-external = true
+
 [dependencies]
-kind_parameters = { git = "git@gitlab.com:robert.singleterry-group/kind_parameters.git" }
+kind_parameters  = { git = "git@gitlab.com:robert.singleterry-group/kind_parameters.git"  }
+interpolation    = { git = "git@gitlab.com:robert.singleterry-group/interpolation.git"    }
+
+[dev-dependencies]
+cla              = { git = "git@gitlab.com:robert.singleterry-group/cla.git"              }
