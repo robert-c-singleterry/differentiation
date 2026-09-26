@@ -5,7 +5,7 @@ Submodule ( differentiation_function_mod ) differentiation_function_smod
 Contains
 !
   Module Procedure Sin_Func
-     ans = SinD ( X )
+     ans = Sin ( X )
   End    Procedure Sin_Func
 !
 End Submodule differentiation_function_smod
