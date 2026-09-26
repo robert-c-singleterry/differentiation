@@ -126,4 +126,20 @@ Module differentiation_data_mod
 !
   End Interface
 !
+! First derivative coefficients for a 4th-order central differencing scheme for a first-order derivative on a uniform table of data (x, y) with spacing h, a 5-point stencil is required
+!
+  Real(KIND=rkind), Parameter, Dimension(5) :: Yp1   = [ -25.0_rkind, +48.0_rkind, -36.0_rkind, +16.0_rkind, - 3.0_rkind ]
+  Real(KIND=rkind), Parameter, Dimension(5) :: Yp2   = [ - 3.0_rkind, -10.0_rkind, +18.0_rkind, - 6.0_rkind, + 1.0_rkind ]
+  Real(KIND=rkind), Parameter, Dimension(5) :: YpN1  = [ -Yp2(5),     -Yp2(4),     -Yp2(3),     -Yp2(2),     -Yp2(1)     ]
+  Real(KIND=rkind), Parameter, Dimension(5) :: YpN0  = [ -Yp1(5),     -Yp1(4),     -Yp1(3),     -Yp1(2),     -Yp1(1)     ]
+  Real(KIND=rkind), Parameter, Dimension(4) :: Ypf   = [ -1.0_rkind, +8.0_rkind, -8.0_rkind, +1.0_rkind ]
+!
+! Second derivative coefficients for a 4th-order central differencing scheme for a second-order derivative on a uniform table of data (x, y) with spacing h, a 5-point stencil is required
+!
+  Real(KIND=rkind), Parameter, Dimension(6) :: Ypp1  = [ +45.0_rkind, -154.0_rkind, +214.0_rkind, -156.0_rkind, +61.0_rkind, -10.0_rkind ]
+  Real(KIND=rkind), Parameter, Dimension(6) :: Ypp2  = [ +10.0_rkind, - 15.0_rkind, -  4.0_rkind, + 14.0_rkind, - 6.0_rkind, + 1.0_rkind ]
+  Real(KIND=rkind), Parameter, Dimension(6) :: YppN1 = [ +Ypp2(6),    +Ypp2(5),     +Ypp2(4),     +Ypp2(3),     +Ypp2(2),    +Ypp2(1)    ]
+  Real(KIND=rkind), Parameter, Dimension(6) :: YppN0 = [ +Ypp1(6),    +Ypp1(5),     +Ypp1(4),     +Ypp1(3),     +Ypp1(2),    +Ypp1(1)    ]
+  Real(KIND=rkind), Parameter, Dimension(5) :: Yppf  = [ -1.0_rkind, +16.0_rkind, -30.0_rkind, +16.0_rkind, -1.0_rkind ]
+!
 End Module differentiation_data_mod

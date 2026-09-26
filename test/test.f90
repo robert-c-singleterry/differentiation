@@ -10,10 +10,9 @@ Program test
   Real(KIND=srkind), Parameter :: DEG2RAD = PI / 180.0_srkind
 !
   Integer(KIND=ikind)                         :: i, N, CS_N
-  Real(KIND=rkind)                            :: A, B, CS_Factor, tolXF, tol, h, CS_h
+  Real(KIND=rkind)                            :: A, B, CS_Factor, tolXF, tol1, tol2, h, CS_h
   Real(KIND=rkind), Allocatable, Dimension(:) :: X, F, Fp, Fpp, CS_X, CS_F, CS_Fp, CS_Fpp
   Real(KIND=rkind), Allocatable, Dimension(:) :: dF_dx, dF2_dx2
-  Logical                                     :: debug = .true.
   Type ( Differentiation_Data )               :: DD
 !
   Procedure ( Differentiation_Function ), Pointer :: F1 => null()
@@ -23,7 +22,8 @@ Program test
 !****************************************************************************************************
 !
   tolXF = 1.0e-4_rkind
-  tol   = 3.0e-3_rkind
+  tol1  = 3.0e-3_rkind
+  tol2  = 4.0e-2_rkind
 !
 !****************************************************************************************************
 ! Input Constants
@@ -102,77 +102,77 @@ Program test
   End Do
 !
 !****************************************************************************************************
-! Debug for input
-!****************************************************************************************************
-!
-  If ( debug ) Then
-     Write ( *, '(a)' ) 'Input and Answers'
-!                        12345 1234567890123456789012 1234567890123456789012 1234567890123456789012 1234567890123456789012 1234567890123456789012 1234567890123456789012
-     Write ( *, '(a)' ) '  N             X                      F                    CS_X                   CS_F                  CS_Fp                  CS_Fpp'
-     Do i = 1, N
-        Write ( *, '(i5,6(1x,1pe22.15))'           ) i, X(i), F(i), CS_X(i), CS_F(i), CS_Fp(i), CS_Fpp(i)
-     End Do
-     Do i = N + 1, CS_N
-        Write ( *, '(i5,2(1x,22x),4(1x,1pe22.15))' ) i,            CS_X(i), CS_F(i), CS_Fp(i), CS_Fpp(i)
-     End Do
-  End If
-!
-!****************************************************************************************************
 ! First Derivative table
 !****************************************************************************************************
 !
-  If ( .not. DD%First_Differential ( X, F, CS_Factor )        ) Error Stop "Generation of 1st table failed"
-  If ( debug ) Then
-     Write ( *, '(a)' ) 'First Derivative Table output'
-!                        12345     1234567890123456789012 1234567890123456789012      1234567890123456789012 1234567890123456789012      1234567890123456789012 1234567890123456789012
-     Write ( *, '(a)' ) '  N             get_X                    CS_X                        get_F                  CS_F                   get_Differential            CS_Fp'
-     Do i = 1, DD%get_N()
-        If ( CS_Fp(i) .eq. 0.0_rkind ) Then
-           Write ( *, '(i5,3(5x,2(1pe22.15,1x)),1pe22.15)' ) i, DD%get_X(i), CS_X(i), DD%get_F(i), CS_F(i), DD%get_Differential(i), CS_Fp(i), abs(DD%get_Differential(i)-CS_Fp(i))
-        Else
-           Write ( *, '(i5,3(5x,2(1pe22.15,1x)),1pe22.15)' ) i, DD%get_X(i), CS_X(i), DD%get_F(i), CS_F(i), DD%get_Differential(i), CS_Fp(i), abs(DD%get_Differential(i)-CS_Fp(i))/CS_Fp(i)
-        End If
-     End Do
-  End If
+  If ( .not. DD%First_Differential ( X, F, CS_Factor )          ) Error Stop "Generation of 1st table failed"
   If ( Any ( absolute ( DD%get_X(),            CS_X,  tolXF ) ) ) Error Stop "X values of 1st table failed"
+  Do i = 1, DD%get_N()
+     If (    absolute ( DD%get_X(i),           CS_X(i), tolXF ) ) Error Stop "X values of 1st table failed for element"
+  End Do
   If ( Any ( absolute ( DD%get_F(),            CS_F,  tolXF ) ) ) Error Stop "Function values of 1st table failed"
-  If ( Any ( absolute ( DD%get_Differential(), CS_Fp, tol   ) ) ) Error Stop "dF/dx values of 1st table failed"
+  Do i = 1, DD%get_N()
+     If (    absolute ( DD%get_F(i),           CS_F(i), tolXF ) ) Error Stop "Function values of 1st table failed for element"
+  End Do
+  If ( Any ( absolute ( DD%get_Differential(), CS_Fp, tol1  ) ) ) Error Stop "dF/dx values of 1st table failed"
+  Do i = 1, DD%get_N()
+     If (  absolute ( DD%get_Differential(i), CS_Fp(i), tol1  ) ) Error Stop "dF/dx values of 1st table failed for element"
+  End Do
 !
 !****************************************************************************************************
 ! First derivative function
 !****************************************************************************************************
 !
-  If ( .not. DD%First_Differential ( A, B, N, F1 )            ) Error Stop "Generation of 1st function failed"
-  If ( debug ) Then
-     Write ( *, '(a)' ) 'First Derivative Function output'
-!                        12345     1234567890123456789012 1234567890123456789012      1234567890123456789012 1234567890123456789012      1234567890123456789012 1234567890123456789012
-     Write ( *, '(a)' ) '  N              get_X                    X                        get_F                     F                     get_Differential             Fp'
-     Do i = 1, DD%get_N()
-        If ( Fp(i) .eq. 0.0_rkind ) Then
-           Write ( *, '(i5,3(5x,2(1pe22.15,1x)),1pe22.15)' ) i, DD%get_X(i), X(i), DD%get_F(i), F(i), DD%get_Differential(i), Fp(i), abs(DD%get_Differential(i)-Fp(i))
-        Else
-           Write ( *, '(i5,3(5x,2(1pe22.15,1x)),1pe22.15)' ) i, DD%get_X(i), X(i), DD%get_F(i), F(i), DD%get_Differential(i), Fp(i), abs(DD%get_Differential(i)-Fp(i))/Fp(i)
-        End If
-     End Do
-  End If
-  If ( Any ( absolute ( DD%get_X(),            X,  tolXF ) ) ) Error Stop "X values of 1st function failed"
-  If ( Any ( absolute ( DD%get_F(),            F,  tolXF ) ) ) Error Stop "Function values of 1st function failed"
-  If ( Any ( absolute ( DD%get_Differential(), Fp, tol   ) ) ) Error Stop "dF/dx values of 1st function failed"
-
-stop "Debug"
+  If ( .not. DD%First_Differential ( A, B, CS_N, F1 )           ) Error Stop "Generation of 1st function failed"
+  If ( Any ( absolute ( DD%get_X(),            CS_X,  tolXF ) ) ) Error Stop "X values of 1st function failed"
+  Do i = 1, DD%get_N()
+     If (    absolute ( DD%get_X(i),           CS_X(i), tolXF ) ) Error Stop "X values of 1st function failed for element"
+  End Do
+  If ( Any ( absolute ( DD%get_F(),            CS_F,  tolXF ) ) ) Error Stop "Function values of 1st function failed"
+  Do i = 1, DD%get_N()
+     If (    absolute ( DD%get_F(i),           CS_F(i), tolXF ) ) Error Stop "Function values of 1st function failed for element"
+  End Do
+  If ( Any ( absolute ( DD%get_Differential(), CS_Fp, tol1  ) ) ) Error Stop "dF/dx values of 1st function failed"
+  Do i = 1, DD%get_N()
+     If (  absolute ( DD%get_Differential(i), CS_Fp(i), tol1  ) ) Error Stop "dF/dx values of 1st function failed for element"
+  End Do
 !
 !****************************************************************************************************
 ! Second derivative table
 !****************************************************************************************************
 !
-!  If ( .not. DD%Second_Differential ( X, F, CS_Factor )     ) Error Stop "Generation of 2nd table failed"
+  If ( .not. DD%Second_Differential ( X, F, CS_Factor )          ) Error Stop "Generation of 2nd table failed"
+  If ( Any ( absolute ( DD%get_X(),            CS_X,   tolXF ) ) ) Error Stop "X values of 2nd table failed"
+  Do i = 1, DD%get_N()
+     If (    absolute ( DD%get_X(i),           CS_X(i), tolXF ) ) Error Stop "X values of 2nd table failed for element"
+  End Do
+  If ( Any ( absolute ( DD%get_F(),            CS_F,   tolXF ) ) ) Error Stop "Function values of 2nd table failed"
+  Do i = 1, DD%get_N()
+     If (    absolute ( DD%get_F(i),           CS_F(i), tolXF ) ) Error Stop "Function values of 2nd table failed for element"
+  End Do
+  If ( Any ( absolute ( DD%get_Differential(), CS_Fpp, tol2  ) ) ) Error Stop "dF/dx values of 2nd table failed"
+  Do i = 1, DD%get_N()
+     If (  absolute ( DD%get_Differential(i), CS_Fpp(i), tol2  ) ) Error Stop "dF/dx values of 2nd table failed for element"
+  End Do
 !
 !****************************************************************************************************
 ! Second derivative function
 !****************************************************************************************************
 !
-!  F1 => Sin_Func
-!  If ( .not. DD%Second_Differential ( A, B, N, F1 )         ) Error Stop "Generation of 2nd function failed"
+  F1 => Sin_Func
+  If ( .not. DD%Second_Differential ( A, B, CS_N, F1 )           ) Error Stop "Generation of 2nd function failed"
+  If ( Any ( absolute ( DD%get_X(),            CS_X,   tolXF ) ) ) Error Stop "X values of 2nd function failed"
+  Do i = 1, DD%get_N()
+     If (    absolute ( DD%get_X(i),           CS_X(i), tolXF ) ) Error Stop "X values of 2nd function failed for element"
+  End Do
+  If ( Any ( absolute ( DD%get_F(),            CS_F,   tolXF ) ) ) Error Stop "Function values of 2nd function failed"
+  Do i = 1, DD%get_N()
+     If (    absolute ( DD%get_F(i),           CS_F(i), tolXF ) ) Error Stop "Function values of 2nd function failed for element"
+  End Do
+  If ( Any ( absolute ( DD%get_Differential(), CS_Fpp, tol2  ) ) ) Error Stop "dF/dx values of 2nd function failed"
+  Do i = 1, DD%get_N()
+     If (  absolute ( DD%get_Differential(i), CS_Fpp(i), tol2  ) ) Error Stop "dF/dx values of 2nd function failed for element"
+  End Do
 !
 !****************************************************************************************************
 ! All passed

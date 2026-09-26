@@ -41,13 +41,13 @@ Contains
         End If
 !
         Allocate ( this%Df_dx(this%CS_N), source=-1.0_rkind )
-        this%Df_dx(1)           = ( - 25.0_rkind*this%CS_F(1) + 48.0_rkind*this%CS_F(2) - 36.0_rkind*this%CS_F(3) + 16.0_rkind*this%CS_F(4) -  3.0_rkind*this%CS_F(5) ) / ( 12.0_rkind*this%DX )
-        this%Df_dx(2)           = ( -  3.0_rkind*this%CS_F(1) - 10.0_rkind*this%CS_F(2) + 18.0_rkind*this%CS_F(3) -  6.0_rkind*this%CS_F(4) +  1.0_rkind*this%CS_F(5) ) / ( 12.0_rkind*this%DX )
+        this%Df_dx(1)           = ( Yp1(1)*this%CS_F(1) + Yp1(2)*this%CS_F(2) + Yp1(3)*this%CS_F(3) + Yp1(4)*this%CS_F(4) + Yp1(5)*this%CS_F(5) ) / ( 12.0_rkind*this%DX )
+        this%Df_dx(2)           = ( Yp2(1)*this%CS_F(1) + Yp2(2)*this%CS_F(2) + Yp2(3)*this%CS_F(3) + Yp2(4)*this%CS_F(4) + Yp2(5)*this%CS_F(5) ) / ( 12.0_rkind*this%DX )
         Do i = 3, this%CS_N-2
-           this%Df_dx(i)        = ( - 1.0_rkind*this%CS_F(i+2) + 8.0_rkind*this%CS_F(i+1) - 8.0_rkind*this%CS_F(i-1) + 1.0_rkind*this%CS_F(i-2)                       ) / ( 12.0_rkind*this%DX )
+           this%Df_dx(i)        = ( Ypf(1)*this%CS_F(i+2) + Ypf(2)*this%CS_F(i+1) + Ypf(3)*this%CS_F(i-1) + Ypf(4)*this%CS_F(i-2)               ) / ( 12.0_rkind*this%DX )
         End Do
-        this%Df_dx(this%CS_N-1) = ( - 1.0_rkind*this%CS_F(this%CS_N-4) +  6.0_rkind*this%CS_F(this%CS_N-3) - 18.0_rkind*this%CS_F(this%CS_n-2) + 10.0_rkind*this%CS_F(this%CS_N-1) +  3.0_rkind*this%CS_F(this%CS_N)) / ( 12.0_rkind*this%DX )
-        this%Df_dx(this%CS_N  ) = ( + 3.0_rkind*this%CS_F(this%CS_N-4) - 16.0_rkind*this%CS_F(this%CS_N-3) + 36.0_rkind*this%CS_F(this%CS_N-2) - 48.0_rkind*this%CS_F(this%CS_N-1) + 25.0_rkind*this%CS_F(this%CS_N)) / ( 12.0_rkind*this%DX )
+        this%Df_dx(this%CS_N-1) = ( YpN1(1)*this%CS_F(this%CS_N-4) + YpN1(2)*this%CS_F(this%CS_N-3) + YpN1(3)*this%CS_F(this%CS_N-2) + YpN1(4)*this%CS_F(this%CS_N-1) + YpN1(5)*this%CS_F(this%CS_N)) / ( 12.0_rkind*this%DX )
+        this%Df_dx(this%CS_N  ) = ( YpN0(1)*this%CS_F(this%CS_N-4) + YpN0(2)*this%CS_F(this%CS_N-3) + YpN0(3)*this%CS_F(this%CS_N-2) + YpN0(4)*this%CS_F(this%CS_N-1) + YpN0(5)*this%CS_F(this%CS_N)) / ( 12.0_rkind*this%DX )
 !
         Success = .true.
 !
@@ -82,13 +82,13 @@ Contains
      End Do
 !
      Allocate ( this%Df_dx(this%CS_N), source=-1.0_rkind )
-     this%Df_dx(1)           = ( - 25.0_rkind*this%CS_F(1) + 48.0_rkind*this%CS_F(2) - 36.0_rkind*this%CS_F(3) + 16.0_rkind*this%CS_F(4) -  3.0_rkind*this%CS_F(5) ) / ( 12.0_rkind*this%DX )
-     this%Df_dx(2)           = ( -  3.0_rkind*this%CS_F(1) - 10.0_rkind*this%CS_F(2) + 18.0_rkind*this%CS_F(3) -  6.0_rkind*this%CS_F(4) +  1.0_rkind*this%CS_F(5) ) / ( 12.0_rkind*this%DX )
+     this%Df_dx(1)           = ( Yp1(1)*this%CS_F(1) + Yp1(2)*this%CS_F(2) + Yp1(3)*this%CS_F(3) + Yp1(4)*this%CS_F(4) + Yp1(5)*this%CS_F(5) ) / ( 12.0_rkind*this%DX )
+     this%Df_dx(2)           = ( Yp2(1)*this%CS_F(1) + Yp2(2)*this%CS_F(2) + Yp2(3)*this%CS_F(3) + Yp2(4)*this%CS_F(4) + Yp2(5)*this%CS_F(5) ) / ( 12.0_rkind*this%DX )
      Do i = 3, this%CS_N-2
-        this%Df_dx(i)        = ( - 1.0_rkind*this%CS_F(i+2) + 8.0_rkind*this%CS_F(i+1) - 8.0_rkind*this%CS_F(i-1) + 1.0_rkind*this%CS_F(i-2)                       ) / ( 12.0_rkind*this%DX )
+        this%Df_dx(i)        = ( Ypf(1)*this%CS_F(i+2) + Ypf(2)*this%CS_F(i+1) + Ypf(3)*this%CS_F(i-1) + Ypf(4)*this%CS_F(i-2) ) / ( 12.0_rkind*this%DX )
      End Do
-     this%Df_dx(this%CS_N-1) = ( - 1.0_rkind*this%CS_F(this%CS_N-4) +  6.0_rkind*this%CS_F(this%CS_N-3) - 18.0_rkind*this%CS_F(this%CS_n-2) + 10.0_rkind*this%CS_F(this%CS_N-1) +  3.0_rkind*this%CS_F(this%CS_N)) / ( 12.0_rkind*this%DX )
-     this%Df_dx(this%CS_N  ) = ( + 3.0_rkind*this%CS_F(this%CS_N-4) - 16.0_rkind*this%CS_F(this%CS_N-3) + 36.0_rkind*this%CS_F(this%CS_N-2) - 48.0_rkind*this%CS_F(this%CS_N-1) + 25.0_rkind*this%CS_F(this%CS_N)) / ( 12.0_rkind*this%DX )
+     this%Df_dx(this%CS_N-1) = ( YpN1(1)*this%CS_F(this%CS_N-4) + YpN1(2)*this%CS_F(this%CS_N-3) + YpN1(3)*this%CS_F(this%CS_N-2) + YpN1(4)*this%CS_F(this%CS_N-1) + YpN1(5)*this%CS_F(this%CS_N)) / ( 12.0_rkind*this%DX )
+     this%Df_dx(this%CS_N  ) = ( YpN0(1)*this%CS_F(this%CS_N-4) + YpN0(2)*this%CS_F(this%CS_N-3) + YpN0(3)*this%CS_F(this%CS_N-2) + YpN0(4)*this%CS_F(this%CS_N-1) + YpN0(5)*this%CS_F(this%CS_N)) / ( 12.0_rkind*this%DX )
 !
      Success = .true.
 !
@@ -106,7 +106,7 @@ Contains
         this%First_Order = .false.
         this%N           = Size(X)
         this%CS_Factor   = CS_Factor
-        this%CS_N        = this%N * this%CS_Factor
+        this%CS_N        = this%N * this%CS_Factor - 1_ikind
         this%CS_A        = X(1     )
         this%CS_B        = X(this%N)
 !
@@ -117,7 +117,7 @@ Contains
         Allocate ( this%CS_X(this%CS_N), source=0.0_rkind )
         Allocate ( this%CS_F(this%CS_N), source=0.0_rkind )
 !
-        If ( ID%set_algorithm ( ID%Lagrange )  .and.  ID%set_function ( this%X, this%F )  .and.  ID%set_order ( 1 ) ) Then
+        If ( ID%set_algorithm ( ID%Cubic_Spline )  .and.  ID%set_function ( this%X, this%F ) ) Then
            Do i = 1, this%CS_N
               this%CS_X(i) = this%CS_A + ( (i-1) * this%DX )
               this%CS_F(i) = ID%Interpolate ( this%CS_X(i) )
@@ -129,13 +129,13 @@ Contains
         End If
 !
         Allocate ( this%Df_dx(this%CS_N), source=-1.0_rkind )
-        this%Df_dx(1)           = ( + 2.0_rkind*this%CS_F(1) - 5.0_rkind*this%CS_F(2) + 4.0_rkind*this%CS_F(3) - this%CS_F(4) )                                      / ( this%DX*this%DX )
-        this%Df_dx(2)           = ( + this%CS_F(1) - 2.0_rkind*this%CS_F(2) + this%CS_F(3) )                                                                         / ( this%DX*this%DX )
+        this%Df_dx(1)           = ( Ypp1(1)*this%CS_F(1) + Ypp1(2)*this%CS_F(2) + Ypp1(3)*this%CS_F(3) + Ypp1(4)*this%CS_F(4) + Ypp1(5)*this%CS_F(5) + Ypp1(6)*this%CS_F(6) ) / ( 12.0_rkind*this%DX*this%DX )
+        this%Df_dx(2)           = ( Ypp2(1)*this%CS_F(1) + Ypp2(2)*this%CS_F(2) + Ypp2(3)*this%CS_F(3) + Ypp2(4)*this%CS_F(4) + Ypp2(5)*this%CS_F(5) + Ypp2(6)*this%CS_F(6) ) / ( 12.0_rkind*this%DX*this%DX )
         Do i = 3, this%CS_N-2
-           this%Df_dx(i)        = ( - this%CS_F(i+2) + 16.0_rkind*this%CS_F(i+1) - 30.0_rkind*this%CS_F(i) + 16.0_rkind*this%CS_F(i-1) - this%CS_F(i-2) )            / ( 12.0_rkind*this%DX*this%DX )
+           this%Df_dx(i)        = ( Yppf(1)*this%CS_F(i+2) + Yppf(2)*this%CS_F(i+1) + Yppf(3)*this%CS_F(i) + Yppf(4)*this%CS_F(i-1) + Yppf(5)*this%CS_F(i-2) ) / ( 12.0_rkind*this%DX*this%DX )
         End Do
-        this%Df_dx(this%CS_N-1) = ( + this%CS_F(this%CS_N-2) - 2.0_rkind*this%CS_F(this%CS_N-1) + this%CS_F(this%CS_N))                                              / ( this%DX*this%DX )
-        this%Df_dx(this%CS_N  ) = ( + 2.0_rkind*this%CS_F(this%CS_N) - 5.0_rkind*this%CS_F(this%CS_N-1) + 4.0_rkind*this%CS_F(this%CS_N-2) - this%CS_F(this%CS_N-3)) / ( this%DX*this%DX )
+        this%Df_dx(this%CS_N-1) = ( YppN1(1)*this%CS_F(this%CS_N-5) + YppN1(2)*this%CS_F(this%CS_N-4) + YppN1(3)*this%CS_F(this%CS_N-3) + YppN1(4)*this%CS_F(this%CS_N-2) + YppN1(5)*this%CS_F(this%CS_N-1) + YppN1(6)*this%CS_F(this%CS_N) ) / ( 12.0_rkind*this%DX*this%DX )
+        this%Df_dx(this%CS_N  ) = ( YppN0(1)*this%CS_F(this%CS_N-5) + YppN0(2)*this%CS_F(this%CS_N-4) + YppN0(3)*this%CS_F(this%CS_N-3) + YppN0(4)*this%CS_F(this%CS_N-2) + YppN0(5)*this%CS_F(this%CS_N-1) + YppN0(6)*this%CS_F(this%CS_N) ) / ( 12.0_rkind*this%DX*this%DX )
 !
         Success = .true.
 !
@@ -170,13 +170,13 @@ Contains
      End Do
 !
      Allocate ( this%Df_dx(this%CS_N), source=-1.0_rkind )
-        this%Df_dx(1)           = ( + 2.0_rkind*this%CS_F(1) - 5.0_rkind*this%CS_F(2) + 4.0_rkind*this%CS_F(3) - this%CS_F(4) )                                      / ( this%DX*this%DX )
-        this%Df_dx(2)           = ( + this%CS_F(1) - 2.0_rkind*this%CS_F(2) + this%CS_F(3) )                                                                         / ( this%DX*this%DX )
-        Do i = 3, this%CS_N-2
-           this%Df_dx(i)        = ( - this%CS_F(i+2) + 16.0_rkind*this%CS_F(i+1) - 30.0_rkind*this%CS_F(i) + 16.0_rkind*this%CS_F(i-1) - this%CS_F(i-2) )            / ( 12.0_rkind*this%DX*this%DX )
-        End Do
-        this%Df_dx(this%CS_N-1) = ( + this%CS_F(this%CS_N-2) - 2.0_rkind*this%CS_F(this%CS_N-1) + this%CS_F(this%CS_N))                                              / ( this%DX*this%DX )
-        this%Df_dx(this%CS_N  ) = ( + 2.0_rkind*this%CS_F(this%CS_N) - 5.0_rkind*this%CS_F(this%CS_N-1) + 4.0_rkind*this%CS_F(this%CS_N-2) - this%CS_F(this%CS_N-3)) / ( this%DX*this%DX )
+     this%Df_dx(1)           = ( Ypp1(1)*this%CS_F(1) + Ypp1(2)*this%CS_F(2) + Ypp1(3)*this%CS_F(3) + Ypp1(4)*this%CS_F(4) + Ypp1(5)*this%CS_F(5) + Ypp1(6)*this%CS_F(6) ) / ( 12.0_rkind*this%DX*this%DX )
+     this%Df_dx(2)           = ( Ypp2(1)*this%CS_F(1) + Ypp2(2)*this%CS_F(2) + Ypp2(3)*this%CS_F(3) + Ypp2(4)*this%CS_F(4) + Ypp2(5)*this%CS_F(5) + Ypp2(6)*this%CS_F(6) ) / ( 12.0_rkind*this%DX*this%DX )
+     Do i = 3, this%CS_N-2
+        this%Df_dx(i)        = ( Yppf(1)*this%CS_F(i+2) + Yppf(2)*this%CS_F(i+1) + Yppf(3)*this%CS_F(i) + Yppf(4)*this%CS_F(i-1) + Yppf(5)*this%CS_F(i-2) ) / ( 12.0_rkind*this%DX*this%DX )
+     End Do
+     this%Df_dx(this%CS_N-1) = ( YppN1(1)*this%CS_F(this%CS_N-5) + YppN1(2)*this%CS_F(this%CS_N-4) + YppN1(3)*this%CS_F(this%CS_N-3) + YppN1(4)*this%CS_F(this%CS_N-2) + YppN1(5)*this%CS_F(this%CS_N-1) + YppN1(6)*this%CS_F(this%CS_N) ) / ( 12.0_rkind*this%DX*this%DX )
+     this%Df_dx(this%CS_N  ) = ( YppN0(1)*this%CS_F(this%CS_N-5) + YppN0(2)*this%CS_F(this%CS_N-4) + YppN0(3)*this%CS_F(this%CS_N-3) + YppN0(4)*this%CS_F(this%CS_N-2) + YppN0(5)*this%CS_F(this%CS_N-1) + YppN0(6)*this%CS_F(this%CS_N) ) / ( 12.0_rkind*this%DX*this%DX )
 !
      Success = .true.
 !
