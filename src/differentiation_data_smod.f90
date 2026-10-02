@@ -29,7 +29,7 @@ Contains
         Allocate ( this%CS_X(this%CS_N), source=0.0_rkind )
         Allocate ( this%CS_F(this%CS_N), source=0.0_rkind )
 !
-        If ( ID%set_algorithm ( ID%Cubic_Spline )  .and.  ID%set_function ( this%X, this%F ) ) Then
+        If ( ID%set_Algorithm_Polynomial()  .and.  ID%set_function ( this%X, this%F ) ) Then
            Do i = 1, this%CS_N
               this%CS_X(i) = this%CS_A + ( (i-1) * this%DX )
               this%CS_F(i) = ID%Interpolate ( this%CS_X(i) )
@@ -117,7 +117,7 @@ Contains
         Allocate ( this%CS_X(this%CS_N), source=0.0_rkind )
         Allocate ( this%CS_F(this%CS_N), source=0.0_rkind )
 !
-        If ( ID%set_algorithm ( ID%Cubic_Spline )  .and.  ID%set_function ( this%X, this%F ) ) Then
+        If ( ID%set_Algorithm_Polynomial()  .and.  ID%set_function ( this%X, this%F ) ) Then
            Do i = 1, this%CS_N
               this%CS_X(i) = this%CS_A + ( (i-1) * this%DX )
               this%CS_F(i) = ID%Interpolate ( this%CS_X(i) )

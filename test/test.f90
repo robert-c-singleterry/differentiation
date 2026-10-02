@@ -21,9 +21,9 @@ Program test
 ! Tolerance corresponding to O(h**4) error
 !****************************************************************************************************
 !
-  tolXF = 1.0e-4_rkind
-  tol1  = 3.0e-3_rkind
-  tol2  = 4.0e-2_rkind
+  tolXF = 1.0e-6_rkind
+  tol1  = 3.0e-5_rkind
+  tol2  = 4.0e-4_rkind
 !
 !****************************************************************************************************
 ! Input Constants
@@ -105,36 +105,36 @@ Program test
 ! First Derivative table
 !****************************************************************************************************
 !
-  If ( .not. DD%First_Differential ( X, F, CS_Factor )          ) Error Stop "Generation of 1st table failed"
-  If ( Any ( absolute ( DD%get_X(),            CS_X,  tolXF ) ) ) Error Stop "X values of 1st table failed"
+  If ( .not. DD%First_Differential ( X, F, CS_Factor )              ) Error Stop "Generation of 1st table failed"
+  If ( Any ( absolute ( DD%get_X(),             CS_X,     tolXF ) ) ) Error Stop "X values of 1st table failed"
   Do i = 1, DD%get_N()
-     If (    absolute ( DD%get_X(i),           CS_X(i), tolXF ) ) Error Stop "X values of 1st table failed for element"
+     If (    absolute ( DD%get_X(i),            CS_X(i),  tolXF )   ) Error Stop "X values of 1st table failed for element"
   End Do
-  If ( Any ( absolute ( DD%get_F(),            CS_F,  tolXF ) ) ) Error Stop "Function values of 1st table failed"
+  If ( Any ( absolute ( DD%get_F(),             CS_F,     tolXF ) ) ) Error Stop "Function values of 1st table failed"
   Do i = 1, DD%get_N()
-     If (    absolute ( DD%get_F(i),           CS_F(i), tolXF ) ) Error Stop "Function values of 1st table failed for element"
+     If (    absolute ( DD%get_F(i),            CS_F(i),  tolXF )   ) Error Stop "Function values of 1st table failed for element"
   End Do
-  If ( Any ( absolute ( DD%get_Differential(), CS_Fp, tol1  ) ) ) Error Stop "dF/dx values of 1st table failed"
+  If ( Any ( absolute ( DD%get_Differential(),  CS_Fp,    tol1  ) ) ) Error Stop "dF/dx values of 1st table failed"
   Do i = 1, DD%get_N()
-     If (  absolute ( DD%get_Differential(i), CS_Fp(i), tol1  ) ) Error Stop "dF/dx values of 1st table failed for element"
+     If (    absolute ( DD%get_Differential(i), CS_Fp(i), tol1  )   ) Error Stop "dF/dx values of 1st table failed for element"
   End Do
 !
 !****************************************************************************************************
 ! First derivative function
 !****************************************************************************************************
 !
-  If ( .not. DD%First_Differential ( A, B, CS_N, F1 )           ) Error Stop "Generation of 1st function failed"
-  If ( Any ( absolute ( DD%get_X(),            CS_X,  tolXF ) ) ) Error Stop "X values of 1st function failed"
+  If ( .not. DD%First_Differential ( A, B, CS_N, F1 )               ) Error Stop "Generation of 1st function failed"
+  If ( Any ( absolute ( DD%get_X(),             CS_X,     tolXF ) ) ) Error Stop "X values of 1st function failed"
   Do i = 1, DD%get_N()
-     If (    absolute ( DD%get_X(i),           CS_X(i), tolXF ) ) Error Stop "X values of 1st function failed for element"
+     If (    absolute ( DD%get_X(i),            CS_X(i),  tolXF )   ) Error Stop "X values of 1st function failed for element"
   End Do
-  If ( Any ( absolute ( DD%get_F(),            CS_F,  tolXF ) ) ) Error Stop "Function values of 1st function failed"
+  If ( Any ( absolute ( DD%get_F(),             CS_F,     tolXF ) ) ) Error Stop "Function values of 1st function failed"
   Do i = 1, DD%get_N()
-     If (    absolute ( DD%get_F(i),           CS_F(i), tolXF ) ) Error Stop "Function values of 1st function failed for element"
+     If (    absolute ( DD%get_F(i),            CS_F(i),  tolXF )   ) Error Stop "Function values of 1st function failed for element"
   End Do
-  If ( Any ( absolute ( DD%get_Differential(), CS_Fp, tol1  ) ) ) Error Stop "dF/dx values of 1st function failed"
+  If ( Any ( absolute ( DD%get_Differential(),  CS_Fp,    tol1  ) ) ) Error Stop "dF/dx values of 1st function failed"
   Do i = 1, DD%get_N()
-     If (  absolute ( DD%get_Differential(i), CS_Fp(i), tol1  ) ) Error Stop "dF/dx values of 1st function failed for element"
+     If (    absolute ( DD%get_Differential(i), CS_Fp(i), tol1  )   ) Error Stop "dF/dx values of 1st function failed for element"
   End Do
 !
 !****************************************************************************************************
@@ -142,17 +142,17 @@ Program test
 !****************************************************************************************************
 !
   If ( .not. DD%Second_Differential ( X, F, CS_Factor )          ) Error Stop "Generation of 2nd table failed"
-  If ( Any ( absolute ( DD%get_X(),            CS_X,   tolXF ) ) ) Error Stop "X values of 2nd table failed"
+  If ( Any ( absolute ( DD%get_X(),             CS_X,      tolXF ) ) ) Error Stop "X values of 2nd table failed"
   Do i = 1, DD%get_N()
-     If (    absolute ( DD%get_X(i),           CS_X(i), tolXF ) ) Error Stop "X values of 2nd table failed for element"
+     If (    absolute ( DD%get_X(i),            CS_X(i),   tolXF )   ) Error Stop "X values of 2nd table failed for element"
   End Do
-  If ( Any ( absolute ( DD%get_F(),            CS_F,   tolXF ) ) ) Error Stop "Function values of 2nd table failed"
+  If ( Any ( absolute ( DD%get_F(),             CS_F,      tolXF ) ) ) Error Stop "Function values of 2nd table failed"
   Do i = 1, DD%get_N()
-     If (    absolute ( DD%get_F(i),           CS_F(i), tolXF ) ) Error Stop "Function values of 2nd table failed for element"
+     If (    absolute ( DD%get_F(i),            CS_F(i),   tolXF )   ) Error Stop "Function values of 2nd table failed for element"
   End Do
-  If ( Any ( absolute ( DD%get_Differential(), CS_Fpp, tol2  ) ) ) Error Stop "dF/dx values of 2nd table failed"
+  If ( Any ( absolute ( DD%get_Differential(),  CS_Fpp,    tol2  ) ) ) Error Stop "dF/dx values of 2nd table failed"
   Do i = 1, DD%get_N()
-     If (  absolute ( DD%get_Differential(i), CS_Fpp(i), tol2  ) ) Error Stop "dF/dx values of 2nd table failed for element"
+     If (    absolute ( DD%get_Differential(i), CS_Fpp(i), tol2  )   ) Error Stop "dF/dx values of 2nd table failed for element"
   End Do
 !
 !****************************************************************************************************
@@ -160,18 +160,18 @@ Program test
 !****************************************************************************************************
 !
   F1 => Sin_Func
-  If ( .not. DD%Second_Differential ( A, B, CS_N, F1 )           ) Error Stop "Generation of 2nd function failed"
-  If ( Any ( absolute ( DD%get_X(),            CS_X,   tolXF ) ) ) Error Stop "X values of 2nd function failed"
+  If ( .not. DD%Second_Differential ( A, B, CS_N, F1 )               ) Error Stop "Generation of 2nd function failed"
+  If ( Any ( absolute ( DD%get_X(),             CS_X,     tolXF  ) ) ) Error Stop "X values of 2nd function failed"
   Do i = 1, DD%get_N()
-     If (    absolute ( DD%get_X(i),           CS_X(i), tolXF ) ) Error Stop "X values of 2nd function failed for element"
+     If (    absolute ( DD%get_X(i),            CS_X(i),   tolXF )   ) Error Stop "X values of 2nd function failed for element"
   End Do
-  If ( Any ( absolute ( DD%get_F(),            CS_F,   tolXF ) ) ) Error Stop "Function values of 2nd function failed"
+  If ( Any ( absolute ( DD%get_F(),             CS_F,      tolXF ) ) ) Error Stop "Function values of 2nd function failed"
   Do i = 1, DD%get_N()
-     If (    absolute ( DD%get_F(i),           CS_F(i), tolXF ) ) Error Stop "Function values of 2nd function failed for element"
+     If (    absolute ( DD%get_F(i),            CS_F(i),   tolXF )   ) Error Stop "Function values of 2nd function failed for element"
   End Do
-  If ( Any ( absolute ( DD%get_Differential(), CS_Fpp, tol2  ) ) ) Error Stop "dF/dx values of 2nd function failed"
+  If ( Any ( absolute ( DD%get_Differential(),  CS_Fpp,    tol2  ) ) ) Error Stop "dF/dx values of 2nd function failed"
   Do i = 1, DD%get_N()
-     If (  absolute ( DD%get_Differential(i), CS_Fpp(i), tol2  ) ) Error Stop "dF/dx values of 2nd function failed for element"
+     If (    absolute ( DD%get_Differential(i), CS_Fpp(i), tol2  )   ) Error Stop "dF/dx values of 2nd function failed for element"
   End Do
 !
 !****************************************************************************************************
